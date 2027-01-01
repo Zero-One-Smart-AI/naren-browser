@@ -1,0 +1,12 @@
+{
+  "organisation": "PM SHRI Kendriya Vidyalaya",
+  "disablePrivate": true,
+  "disableAI": true,
+  "disableExtensions": true,
+  "disableDownloads": false,
+  "blockedHosts": ["example-games-site.com"],
+  "education": {
+    "enforced": true,
+    "allow": ["cbse.gov.in", "cbseacademic.nic.in", "ncert.nic.in", "kvsangathan.nic.in", "diksha.gov.in", "swayam.gov.in", "naren.pro", "wikipedia.org", "python.org"]
+  }
+}

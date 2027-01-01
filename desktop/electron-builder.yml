@@ -1,0 +1,16 @@
+appId: pro.naren.browser
+productName: NareN Web Browser
+copyright: Designed & Developed by NareN
+directories: { app: app, output: dist, buildResources: assets/icons }
+files: ["**/*"]
+asar: true
+publish: null
+electronLanguages: [en-US, en-GB, hi]
+artifactName: "NareN-Browser-${version}-${os}-${arch}.${ext}"
+protocols: [{ name: Web, schemes: [http, https] }]
+fileAssociations: [{ ext: html, name: Web page, role: Viewer }, { ext: pdf, name: PDF, role: Viewer }]
+electronFuses: { runAsNode: false, enableNodeOptionsEnvironmentVariable: false, enableNodeCliInspectArguments: false, enableEmbeddedAsarIntegrityValidation: true, onlyLoadAppFromAsar: true, enableCookieEncryption: true }
+win: { target: [{ target: nsis, arch: [x64] }], icon: assets/icons/icon.ico }
+nsis: { oneClick: false, perMachine: false, allowToChangeInstallationDirectory: true, createDesktopShortcut: true, createStartMenuShortcut: true, shortcutName: NareN Web Browser, artifactName: "NareN-Browser-Setup-${version}-x64.exe", include: scripts/installer.nsh, installerIcon: assets/icons/icon.ico, uninstallerIcon: assets/icons/icon.ico }
+linux: { executableArgs: [], target: [{ target: AppImage, arch: [x64] }, { target: deb, arch: [x64] }], icon: assets/icons/linux, category: Network, executableName: naren-web-browser, maintainer: "NareN <naren@naren.pro>", synopsis: Browse Smarter. Faster. Safer., mimeTypes: [text/html, x-scheme-handler/http, x-scheme-handler/https, application/pdf] }
+mac: { target: [{ target: dmg, arch: [x64, arm64] }], icon: assets/icons/1024.png, category: public.app-category.productivity, hardenedRuntime: true, entitlements: scripts/entitlements.plist, entitlementsInherit: scripts/entitlements.plist, extendInfo: { LSFileQuarantineEnabled: true, NSCameraUsageDescription: Websites you allow can use the camera., NSMicrophoneUsageDescription: Websites you allow can use the microphone., NSLocationUsageDescription: Websites you allow can use your location. } }

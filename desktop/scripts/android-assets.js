@@ -1,0 +1,7 @@
+// Host-wide rules from EasyList/EasyPrivacy + the threat list, as sorted 6-byte SHA-256 prefixes.
+const fs = require('fs'), path = require('path'), c = require('crypto'); const L = path.join(__dirname, '../assets/shield'), O = path.join(__dirname, '../../android/app/src/main/assets'); fs.mkdirSync(O, { recursive: true });
+const rd = f => fs.readFileSync(path.join(L, f), 'utf8').split('\n'), put = (f, s) => { fs.writeFileSync(path.join(O, f), Buffer.concat([...s].map(h => c.createHash('sha256').update(h).digest().subarray(0, 6)).sort(Buffer.compare))); console.log(f, s.size); };
+const hosts = f => { const s = new Set(), ex = new Set(); for (const l of rd(f)) { let m = /^\|\|([a-z0-9.-]+\.[a-z0-9-]+)\^(?:\$(?:(?:third-party|3p|script|xmlhttprequest|image|subdocument|ping|media|stylesheet|domain=~[^,]*)(?:,|$))+)?$/.exec(l); if (m) s.add(m[1]); m = /^@@\|\|([a-z0-9.-]+)\^(?!.*domain=)/.exec(l); if (m) ex.add(m[1]); } for (const e of ex) s.delete(e); return s; };
+put('ads.bin', hosts('easylist.txt')); put('trackers.bin', hosts('easyprivacy.txt')); const app = path.join(__dirname, '../app/assets/shield/threats.bin'); fs.copyFileSync(app, path.join(O, 'threats.bin'));
+fs.writeFileSync(path.join(O, 'youtube.js'), `if(!window.ytInitialNaren){Object.defineProperty(window,'ytInitialNaren',{value:1});(${require('../src/preload/youtube')})(null,null,true)}`);
+fs.copyFileSync(path.join(__dirname, '../node_modules/@mozilla/readability/Readability.js'), path.join(O, 'readability.js'));

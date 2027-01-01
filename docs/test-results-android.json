@@ -1,0 +1,42 @@
+[
+ {
+  "name": "Homepage shows clock, shortcuts, counters",
+  "pass": true
+ },
+ {
+  "name": "Tab overview",
+  "pass": true
+ },
+ {
+  "name": "HTTPS first: warns before an insecure site",
+  "pass": true
+ },
+ {
+  "name": "Phishing address is stopped",
+  "pass": true
+ },
+ {
+  "name": "Education Mode opens only listed websites",
+  "pass": true
+ },
+ {
+  "name": "Private tab, or a clear message on an old WebView",
+  "pass": true
+ },
+ {
+  "name": "Settings",
+  "pass": true
+ },
+ {
+  "name": "Dark theme and Hindi",
+  "pass": true
+ },
+ {
+  "name": "Tabs return after the app is killed",
+  "pass": true
+ },
+ {
+  "name": "No crash in the system log",
+  "pass": true
+ }
+]

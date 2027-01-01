@@ -1,0 +1,42 @@
+{
+  "name": "naren-web-browser",
+  "version": "1.6.2",
+  "devDependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/noto-sans-devanagari": "^6.0.0",
+    "@fontsource-variable/outfit": "^6.0.0",
+    "@ghostery/adblocker": "^2.20.3",
+    "@mozilla/readability": "^0.6.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "electron-chrome-extensions": "^4.10.0",
+    "electron-chrome-web-store": "^0.13.0",
+    "esbuild": "^0.28.2",
+    "jsqr": "^1.4.0",
+    "pdfjs-dist": "^6.5.438",
+    "playwright-core": "^1.66.1",
+    "qrcode": "^1.5.4",
+    "tldts": "^7.6.10"
+  },
+  "productName": "NareN Web Browser",
+  "description": "Browse Smarter. Faster. Safer.",
+  "author": {
+    "name": "NareN",
+    "email": "naren@naren.pro"
+  },
+  "homepage": "https://naren.pro",
+  "license": "MPL-2.0",
+  "main": "app/main.js",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.js",
+    "start": "npm run build && electron app",
+    "test": "npm run build && node test/run.js",
+    "dist:linux": "npm run build && electron-builder --linux",
+    "dist:win": "npm run build && electron-builder --win",
+    "dist:mac": "npm run build && electron-builder --mac",
+    "lists": "node scripts/fetch-lists.js",
+    "keygen": "node scripts/sign-update.js keygen",
+    "sign-update": "node scripts/sign-update.js"
+  }
+}

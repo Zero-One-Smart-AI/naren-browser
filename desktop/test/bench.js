@@ -1,0 +1,13 @@
+// Measures the running browser on this machine. Prints plain numbers; no comparison, no estimates.
+const { launch, site, sleep } = require('./harness'), fs = require('fs'), os = require('os'), path = require('path');
+const med = a => a.sort((x, y) => x - y)[a.length >> 1];
+(async () => {
+  const body = '<p>' + 'Learning is a journey. '.repeat(400) + '</p>'; const s = await site(Object.fromEntries([1, 2, 3, 4, 5, 6].map(i => ['/' + i, `<title>P${i}</title>${body.repeat(20)}<script>window.a=Array.from({length:3e5},(_,i)=>({i}))</script>`])));
+  const pss = b => b.main(({ app }) => app.getAppMetrics().map(m => m.pid)).then(l => l.reduce((a, p) => { try { return a + +/^Pss:\s+(\d+)/m.exec(fs.readFileSync(`/proc/${p}/smaps_rollup`, 'utf8'))[1]; } catch { return a; } }, 0) / 1024);
+  const start = [], shield = []; for (let i = 0; i < 5; i++) { const b = await launch(); await sleep(1200); const m = await b.main(() => browser.marks); start.push(m.window - m.start); shield.push(m.shield - m.start); await b.close(); }
+  const b = await launch(); await sleep(3000); const one = await pss(b); for (const i of [1, 2, 3, 4, 5, 6]) { await b.ui.evaluate(() => window.ui.call('run', 'newTab')); await b.go(`http://site.test:${s.port}/${i}`); await sleep(400); } await sleep(2500); const seven = await pss(b); const load = await (await b.page('/6')).evaluate(() => performance.getEntriesByType('navigation')[0].loadEventEnd);
+  const match = await b.main(() => { const u = ['https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js', 'https://cdn.jsdelivr.net/npm/vue@3', 'https://ncert.nic.in/a.png', 'https://www.google-analytics.com/analytics.js'], st = browser.focused.profile.settings, t = process.hrtime.bigint(); for (let i = 0; i < 20000; i++) browser.shield.match({ url: u[i % 4] + '?' + i, resourceType: 'script' }, 'https://news.example.com/', st); return Number(process.hrtime.bigint() - t) / 20000 / 1000; });
+  await b.main(() => { const w = browser.focused; w.tabs.forEach(t => t.id !== w.activeId && t.sleep()); }); await sleep(3000); const slept = await pss(b); await b.close(); s.close();
+  const r = { machine: `${os.cpus().length} × ${os.cpus()[0].model}, ${Math.round(os.totalmem() / 2 ** 30)} GB, ${os.type()} ${os.release()}, no graphics card`, startToWindowMs: med(start), startToShieldMs: med(shield), memoryHomeMB: Math.round(one), memorySevenTabsMB: Math.round(seven), memorySixAsleepMB: Math.round(slept), localPageLoadMs: Math.round(load), shieldCheckMicroseconds: +match.toFixed(1) };
+  console.log(r); fs.writeFileSync(path.join(process.env.NAREN_OUT || os.tmpdir(), 'bench.json'), JSON.stringify(r, null, 1)); process.exit(0);
+})().catch(e => { console.error(e); process.exit(1); });

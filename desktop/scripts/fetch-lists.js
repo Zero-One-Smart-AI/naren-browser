@@ -1,0 +1,3 @@
+// Refresh the protection lists before a release.
+const fs = require('fs'), path = require('path'), { LISTS } = require('../src/main/shield'); const N = { ads: 'easylist.txt', trackers: 'easyprivacy.txt', notices: 'cookies.txt', threats: 'threats.txt' };
+(async () => { for (const [k, u] of Object.entries(LISTS)) { const r = await fetch(u); if (!r.ok) throw new Error(u + ' ' + r.status); const t = await r.text(); if (t.length < 1e5) throw new Error(u + ' looks truncated'); fs.writeFileSync(path.join(__dirname, '../assets/shield', N[k]), t); console.log(k, t.length); } })().catch(e => { console.error(e.message); process.exit(1); });

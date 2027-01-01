@@ -1,0 +1,654 @@
+{
+ "at": "2026-12-28T12:21:04.558Z",
+ "platform": "Linux 6.18.44-fc-v5796 x64",
+ "results": [
+  {
+   "area": "Browsing",
+   "name": "Address bar opens a typed address",
+   "pass": true,
+   "ms": 338
+  },
+  {
+   "area": "Browsing",
+   "name": "Address or search is told apart correctly",
+   "pass": true,
+   "ms": 10
+  },
+  {
+   "area": "Browsing",
+   "name": "Back, forward and reload",
+   "pass": true,
+   "ms": 582
+  },
+  {
+   "area": "Browsing",
+   "name": "Suggestions list history and open on click",
+   "pass": true,
+   "ms": 244
+  },
+  {
+   "area": "Browsing",
+   "name": "Keyboard shortcuts: new tab, close, reopen, cycle",
+   "pass": true,
+   "ms": 332
+  },
+  {
+   "area": "Browsing",
+   "name": "Find in page counts matches",
+   "pass": true,
+   "ms": 357
+  },
+  {
+   "area": "Browsing",
+   "name": "Zoom is remembered for each site",
+   "pass": true,
+   "ms": 47
+  },
+  {
+   "area": "Browsing",
+   "name": "Pin, mute, duplicate, move",
+   "pass": true,
+   "ms": 125
+  },
+  {
+   "area": "Browsing",
+   "name": "Tab groups: create, name, fold",
+   "pass": true,
+   "ms": 349
+  },
+  {
+   "area": "Browsing",
+   "name": "Tab search finds and switches",
+   "pass": true,
+   "ms": 225
+  },
+  {
+   "area": "Browsing",
+   "name": "Split screen shows two pages side by side",
+   "pass": true,
+   "ms": 355
+  },
+  {
+   "area": "Browsing",
+   "name": "Vertical tabs",
+   "pass": true,
+   "ms": 97
+  },
+  {
+   "area": "Browsing",
+   "name": "Bookmarks: add, bar, remove",
+   "pass": true,
+   "ms": 174
+  },
+  {
+   "area": "Browsing",
+   "name": "Bookmarks bar: a Chrome file lands on the bar in the same order, with its icons; the rest goes to Other bookmarks",
+   "pass": true,
+   "ms": 104
+  },
+  {
+   "area": "Browsing",
+   "name": "Bookmarks bar: what does not fit is behind », folders open as menus",
+   "pass": true,
+   "ms": 213
+  },
+  {
+   "area": "Browsing",
+   "name": "Bookmarklet: runs on the open website from the bar, not on NareN pages",
+   "pass": true,
+   "ms": 468
+  },
+  {
+   "area": "Browsing",
+   "name": "Bookmarks bar: drag to reorder, drop a link, export keeps bar and icons",
+   "pass": true,
+   "ms": 463
+  },
+  {
+   "area": "Browsing",
+   "name": "Bookmarks: an older import inside a “Bookmarks bar” folder moves onto the bar",
+   "pass": true,
+   "ms": 6
+  },
+  {
+   "area": "Browsing",
+   "name": "Colours: every scheme changes the window and stays readable",
+   "pass": true,
+   "ms": 12361
+  },
+  {
+   "area": "Browsing",
+   "name": "Reading list",
+   "pass": true,
+   "ms": 259
+  },
+  {
+   "area": "Browsing",
+   "name": "History page searches and deletes",
+   "pass": true,
+   "ms": 750
+  },
+  {
+   "area": "Browsing",
+   "name": "Full-page screenshot is the full height",
+   "pass": true,
+   "ms": 839
+  },
+  {
+   "area": "Browsing",
+   "name": "Save page as PDF",
+   "pass": true,
+   "ms": 87
+  },
+  {
+   "area": "Browsing",
+   "name": "HTTP sign-in dialog",
+   "pass": true,
+   "ms": 341
+  },
+  {
+   "area": "Browsing",
+   "name": "Internal pages load without errors (English and Hindi)",
+   "pass": true,
+   "ms": 17128
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Real ad and tracker addresses are stopped, ordinary ones are not",
+   "pass": true,
+   "ms": 10
+  },
+  {
+   "area": "NareN Shield",
+   "name": "A blocked request never leaves and the counter goes up by exactly one",
+   "pass": true,
+   "ms": 445
+  },
+  {
+   "area": "NareN Shield",
+   "name": "The very first requests of a page are checked too",
+   "pass": true,
+   "ms": 959
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Shield can be switched off for one site",
+   "pass": true,
+   "ms": 50
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Phishing address opens the warning page, not the site",
+   "pass": true,
+   "ms": 673
+  },
+  {
+   "area": "NareN Shield",
+   "name": "HTTPS-first: asks before opening an insecure site",
+   "pass": true,
+   "ms": 436
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Invalid certificate is refused with no way around",
+   "pass": true,
+   "ms": 787
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Third-party cookies are refused by the engine, first-party kept",
+   "pass": true,
+   "ms": 795
+  },
+  {
+   "area": "NareN Shield",
+   "name": "A public website cannot reach this computer or the local network",
+   "pass": true,
+   "ms": 230
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Pop-up without a click is blocked; with a click it opens",
+   "pass": true,
+   "ms": 752
+  },
+  {
+   "area": "NareN Shield",
+   "name": "A frame cannot push the page to another site",
+   "pass": true,
+   "ms": 3207
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Privacy signals sent; browser does not name Electron",
+   "pass": true,
+   "ms": 153
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Fingerprinting: canvas differs between sites and hides hardware",
+   "pass": true,
+   "ms": 354
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Permission is asked, remembered and can be refused",
+   "pass": true,
+   "ms": 528
+  },
+  {
+   "area": "NareN Shield",
+   "name": "A permission question stays with its own tab and ends when the page changes",
+   "pass": true,
+   "ms": 498
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Web pages are sandboxed and isolated from the browser",
+   "pass": true,
+   "ms": 104
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Different sites run in different processes",
+   "pass": true,
+   "ms": 599
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Websites cannot open or call internal pages",
+   "pass": true,
+   "ms": 537
+  },
+  {
+   "area": "NareN Shield",
+   "name": "Path tricks cannot read browser files",
+   "pass": true,
+   "ms": 396
+  },
+  {
+   "area": "YouTube and clean links",
+   "name": "YouTube: advert schedule removed from the page and every later answer; the video data stays",
+   "pass": true,
+   "ms": 228
+  },
+  {
+   "area": "YouTube and clean links",
+   "name": "YouTube: an advert that still starts is jumped over and sound comes back",
+   "pass": true,
+   "ms": 635
+  },
+  {
+   "area": "YouTube and clean links",
+   "name": "YouTube: works in videos placed on other websites",
+   "pass": true,
+   "ms": 232
+  },
+  {
+   "area": "YouTube and clean links",
+   "name": "YouTube: adverts are left alone when Shield is off for the site, or the setting is off",
+   "pass": true,
+   "ms": 509
+  },
+  {
+   "area": "YouTube and clean links",
+   "name": "YouTube: the 17-second hold is undone, ordinary timers are not",
+   "pass": true,
+   "ms": 462
+  },
+  {
+   "area": "YouTube and clean links",
+   "name": "YouTube: a video you open starts by itself with sound; on other sites it still needs a click",
+   "pass": true,
+   "ms": 1181
+  },
+  {
+   "area": "Mini player",
+   "name": "Mini player: opens on minimise, stays on top, only the video shows and it goes on playing",
+   "pass": true,
+   "ms": 2274
+  },
+  {
+   "area": "Mini player",
+   "name": "Mini player: play, 10 seconds on, next video, seek bar, keys and resizing work",
+   "pass": true,
+   "ms": 433
+  },
+  {
+   "area": "Mini player",
+   "name": "Mini player: goes back into the tab when the window returns; the page is as it was",
+   "pass": true,
+   "ms": 102
+  },
+  {
+   "area": "Mini player",
+   "name": "Mini player: the back button returns to the tab, the close button stops the video",
+   "pass": true,
+   "ms": 1333
+  },
+  {
+   "area": "Mini player",
+   "name": "Mini player: a video in a tab behind counts too; nothing opens without a playing video or with the setting off",
+   "pass": true,
+   "ms": 2749
+  },
+  {
+   "area": "Mini player",
+   "name": "Mini player: menu command opens it while the window stays; a page cannot use it; closing the tab closes it",
+   "pass": true,
+   "ms": 890
+  },
+  {
+   "area": "Mini player",
+   "name": "Mini player: a video inside another website floats in the system window",
+   "pass": true,
+   "ms": 1043
+  },
+  {
+   "area": "Mini player",
+   "name": "YouTube: a stuck player is asked again after 3 seconds when the servers answered, and the start time is noted",
+   "pass": true,
+   "ms": 3739
+  },
+  {
+   "area": "Mini player",
+   "name": "YouTube: an advert mark left on the real video does not skip it, and a video that has played is never reloaded",
+   "pass": true,
+   "ms": 5615
+  },
+  {
+   "area": "Mini player",
+   "name": "YouTube rule does not touch other websites",
+   "pass": true,
+   "ms": 185
+  },
+  {
+   "area": "Mini player",
+   "name": "Site panel shows a number in every row",
+   "pass": true,
+   "ms": 96
+  },
+  {
+   "area": "Mini player",
+   "name": "Tracking tags are removed from links and counted",
+   "pass": true,
+   "ms": 137
+  },
+  {
+   "area": "Mini player",
+   "name": "AMP copy opens the real page",
+   "pass": true,
+   "ms": 59
+  },
+  {
+   "area": "Mini player",
+   "name": "Cookie notice is hidden",
+   "pass": true,
+   "ms": 155
+  },
+  {
+   "area": "Mini player",
+   "name": "Scripts can be blocked for one site",
+   "pass": true,
+   "ms": 351
+  },
+  {
+   "area": "Mini player",
+   "name": "Forget me: cookies go when the last tab of the site closes, others stay",
+   "pass": true,
+   "ms": 1035
+  },
+  {
+   "area": "Speed",
+   "name": "A page that waits for a blocked measuring script shows at once",
+   "pass": true,
+   "ms": 153
+  },
+  {
+   "area": "Speed",
+   "name": "A link that waits for a blocked script still works",
+   "pass": true,
+   "ms": 141
+  },
+  {
+   "area": "Speed",
+   "name": "Page speed report lists the pages just opened",
+   "pass": true,
+   "ms": 1376
+  },
+  {
+   "area": "Downloads",
+   "name": "Pause, resume and finish with the right contents",
+   "pass": true,
+   "ms": 1703
+  },
+  {
+   "area": "Downloads",
+   "name": "Risky file waits for a decision",
+   "pass": true,
+   "ms": 323
+  },
+  {
+   "area": "Downloads",
+   "name": "Cancel and retry",
+   "pass": true,
+   "ms": 1828
+  },
+  {
+   "area": "Reading and PDF",
+   "name": "Reader mode shows the article and runs none of its scripts",
+   "pass": true,
+   "ms": 579
+  },
+  {
+   "area": "Reading and PDF",
+   "name": "PDF opens, highlight tool works, copy is saved with the note",
+   "pass": true,
+   "ms": 2472
+  },
+  {
+   "area": "Reading and PDF",
+   "name": "QR code made here reads back the same",
+   "pass": true,
+   "ms": 906
+  },
+  {
+   "area": "Homepage",
+   "name": "Search box, to-do, note, calculator",
+   "pass": true,
+   "ms": 1656
+  },
+  {
+   "area": "Passwords",
+   "name": "Vault: master password, save offer, fill, lock",
+   "pass": true,
+   "ms": 2338
+  },
+  {
+   "area": "Passwords",
+   "name": "Saved login is filled by itself when the page opens; the text picture box stays empty",
+   "pass": true,
+   "ms": 379
+  },
+  {
+   "area": "Passwords",
+   "name": "Two accounts: list under the field, the chosen one is filled and comes first next time; http waits for the choice",
+   "pass": true,
+   "ms": 1236
+  },
+  {
+   "area": "Passwords",
+   "name": "Save offer has the typed password even when the page scrambles it and sends the form itself",
+   "pass": true,
+   "ms": 741
+  },
+  {
+   "area": "Passwords",
+   "name": "A login saved on http:// is used on the same site with https://, not the other way round",
+   "pass": true,
+   "ms": 3
+  },
+  {
+   "area": "Passwords",
+   "name": "Password is not offered to a different site",
+   "pass": true,
+   "ms": 594
+  },
+  {
+   "area": "Passwords",
+   "name": "A copied password is wiped from the clipboard",
+   "pass": true,
+   "ms": 2497
+  },
+  {
+   "area": "Passwords",
+   "name": "Breach check sends only five characters",
+   "pass": false,
+   "error": "page.evaluate: Error: Error invoking remote method 'page': Error: Passwords are locked"
+  },
+  {
+   "area": "NareN AI",
+   "name": "Off by default; page text needs permission; answer and source shown",
+   "pass": true,
+   "ms": 721
+  },
+  {
+   "area": "NareN AI",
+   "name": "Permission ends when the page changes",
+   "pass": true,
+   "ms": 149
+  },
+  {
+   "area": "Education and family",
+   "name": "Study mode opens only listed websites and needs the PIN to leave",
+   "pass": true,
+   "ms": 3155
+  },
+  {
+   "area": "Education and family",
+   "name": "Family mode: PIN, blocked site in every profile, safe search",
+   "pass": true,
+   "ms": 2820
+  },
+  {
+   "area": "Education and family",
+   "name": "Study timer runs, pauses and stops",
+   "pass": true,
+   "ms": 103
+  },
+  {
+   "area": "Performance",
+   "name": "Sleeping tab frees its process and returns with its history",
+   "pass": true,
+   "ms": 2481
+  },
+  {
+   "area": "Performance",
+   "name": "Performance numbers match the operating system",
+   "pass": true,
+   "ms": 381
+  },
+  {
+   "area": "Performance",
+   "name": "Data saver does not load pictures",
+   "pass": true,
+   "ms": 205
+  },
+  {
+   "area": "Private, profiles, data",
+   "name": "Private window leaves nothing behind",
+   "pass": true,
+   "ms": 912
+  },
+  {
+   "area": "Private, profiles, data",
+   "name": "Profiles keep cookies and history apart",
+   "pass": true,
+   "ms": 478
+  },
+  {
+   "area": "Private, profiles, data",
+   "name": "Bookmark file: export and import again",
+   "pass": true,
+   "ms": 3
+  },
+  {
+   "area": "Private, profiles, data",
+   "name": "Clear browsing data",
+   "pass": true,
+   "ms": 73
+  },
+  {
+   "area": "Sync and updates",
+   "name": "Two devices exchange data; the folder holds only ciphertext",
+   "pass": true,
+   "ms": 3399
+  },
+  {
+   "area": "Sync and updates",
+   "name": "Update: signed accepted; altered, foreign and older refused",
+   "pass": true,
+   "ms": 1254
+  },
+  {
+   "area": "Google sign-in",
+   "name": "Google sign-in: the browser gives its own name, the same in the header and in the page",
+   "pass": true,
+   "ms": 121
+  },
+  {
+   "area": "Google sign-in",
+   "name": "Google sign-in: when Google refuses, another browser is offered with the right page",
+   "pass": true,
+   "ms": 454
+  },
+  {
+   "area": "Google sign-in",
+   "name": "Default browser: asked when NareN opens, not again after “Not now” or “Don’t ask”",
+   "pass": true,
+   "ms": 366
+  },
+  {
+   "area": "Extensions",
+   "name": "Extension: you are asked first, in plain words, and told what will not work",
+   "pass": true,
+   "ms": 44
+  },
+  {
+   "area": "Extensions",
+   "name": "Extension: runs in pages, talks to its background, keeps data, shows its button and number",
+   "pass": true,
+   "ms": 373
+  },
+  {
+   "area": "Extensions",
+   "name": "Extension: pop-up opens from the button and works on the page in front",
+   "pass": true,
+   "ms": 196
+  },
+  {
+   "area": "Extensions",
+   "name": "Extension: its own menu entry, options page and removal; not in private windows",
+   "pass": true,
+   "ms": 1351
+  },
+  {
+   "area": "Extensions",
+   "name": "Chrome Web Store: page gets its install support; a downloaded package is checked and added",
+   "pass": true,
+   "ms": 189
+  },
+  {
+   "area": "Extensions",
+   "name": "Session returns after a forced kill",
+   "pass": true,
+   "ms": 7279
+  },
+  {
+   "area": "Extensions",
+   "name": "School policy file is enforced",
+   "pass": true,
+   "ms": 1725
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "machine": "2 × Intel(R) Xeon(R) Processor @ 2.60GHz, 8 GB, Linux 6.18.44-fc-v5796, no graphics card",
+ "startToWindowMs": 478,
+ "startToShieldMs": 249,
+ "memoryHomeMB": 364,
+ "memorySevenTabsMB": 575,
+ "memorySixAsleepMB": 371,
+ "localPageLoadMs": 100,
+ "shieldCheckMicroseconds": 23.4
+}

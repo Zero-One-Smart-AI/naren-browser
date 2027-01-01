@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fb2ff"/><stop offset=".45" stop-color="#2447e8"/><stop offset="1" stop-color="#5a17c9"/></linearGradient>
+<linearGradient id="rimd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a2fa8"/><stop offset="1" stop-color="#2b0a72"/></linearGradient>
+<radialGradient id="sea" cx=".35" cy=".25" r=".95"><stop offset="0" stop-color="#4be3ff"/><stop offset=".4" stop-color="#1577f2"/><stop offset=".8" stop-color="#1b2fb8"/><stop offset="1" stop-color="#160f63"/></radialGradient>
+<linearGradient id="nl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9dcff"/></linearGradient>
+<linearGradient id="nd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#9ff5df"/><stop offset="1" stop-color="#19c79a"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="c"><path id="in" d="M256 62C312 98 368 112 424 114V250C424 352 352 420 256 462C160 420 88 352 88 250V114C144 112 200 98 256 62Z"/></clipPath>
+</defs>
+<path d="M256 34C318 76 384 92 452 92V256C452 376 368 454 256 500C144 454 60 376 60 256V92C128 92 194 76 256 34Z" fill="url(#rimd)"/>
+<path d="M256 16C318 58 384 74 452 74V240C452 360 368 438 256 484C144 438 60 360 60 240V74C128 74 194 58 256 16Z" fill="url(#rim)"/>
+<g clip-path="url(#c)"><rect x="60" y="40" width="392" height="440" fill="url(#sea)"/>
+<g fill="none" stroke="#bff6ff" stroke-opacity=".55" stroke-width="7"><circle cx="256" cy="258" r="176"/><ellipse cx="256" cy="258" rx="92" ry="176"/><path d="M80 258H432M106 166Q256 214 406 166M106 350Q256 302 406 350"/></g>
+<path d="M88 62H424V190Q256 262 88 190Z" fill="url(#gl)" opacity=".55"/></g>
+<g><path d="M166 372V160L178 148H224L334 306V160L346 148H376V360L364 372H322L208 212V360L196 372Z" fill="#0c1a66" opacity=".55" transform="translate(6 12)"/>
+<path d="M164 148H210V364H164Z" fill="url(#nl)"/><path d="M302 148H348V364H302Z" fill="url(#nl)"/><path d="M164 148H216L348 364H296Z" fill="url(#nd)"/><path d="M210 222V236L296 364H302V148" fill="none"/></g>
+</svg>

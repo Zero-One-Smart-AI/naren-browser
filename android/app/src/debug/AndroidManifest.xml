@@ -1,0 +1,4 @@
+<!-- Debug builds only: lets the adb test script use the shortcut actions. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"><application><activity android:name="pro.naren.browser.MainActivity" android:exported="true">
+  <intent-filter><action android:name="pro.naren.browser.NEW"/><action android:name="pro.naren.browser.PRIVATE"/><action android:name="pro.naren.browser.STUDY"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
+</activity><provider android:name=".VideoCheck" android:authorities="pro.naren.browser.check" android:exported="false"/></application></manifest>

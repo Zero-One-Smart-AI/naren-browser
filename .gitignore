@@ -1,0 +1,15 @@
+node_modules/
+desktop/app/
+desktop/dist*/
+android/.gradle/
+android/.kotlin/
+android/build/
+android/app/build/
+android/local.properties
+*.pem
+*.jks
+*.keystore
+desktop/dist-test/
+test-results/
+.DS_Store
+.env
