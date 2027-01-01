@@ -49,7 +49,7 @@ def test(name, f):
     except Exception as e: R.append({'name': name, 'pass': False, 'error': str(e)}); print('  ✗', name, '—', e, flush=True); print('     on the screen:', sorted(set(re.findall(r'package="([^"]+)"', SEEN))), [x for x in re.findall(r'(?:text|content-desc)="([^"]+)"', SEEN)][:40], flush=True); shot('fail-' + str(len(R)))
 def ok(c, m='check failed'):
     if not c: raise Exception(m)
-def t_home(): wait('NCERT'); wait('ads blocked'); shot('home')
+def t_home(): wait('NCERT'); seek('ads blocked'); shot('home')
 def t_page(): go('/'); wait('Hello NareN'); shot('page')
 def t_shield(): x = ui(); ok('ad-stopped' in x and 'tracker-stopped' in x, 'both must be stopped'); ok(not any('google-analytics' in l for l in hits()))
 def t_signals(): l = hits()[-1]; ok('"g":"1"' in ' '.join(hits()), 'GPC'); ok('; wv' not in l and 'Chrome/' in l, l)
@@ -65,7 +65,7 @@ def t_study(): sh(f'am start -a pro.naren.browser.STUDY -n {PKG}/pro.naren.brows
 def t_private():
     sh(f'am start -a pro.naren.browser.PRIVATE -n {PKG}/pro.naren.browser.MainActivity'); time.sleep(4); x = ui(); ok('erased when you close' in x or 'newer Android' in x or 'ncert' in x.lower(), 'neither private page nor clear message')
 def t_settings(): sh(f'am start -a pro.naren.browser.NEW -n {PKG}/pro.naren.browser.MainActivity'); time.sleep(2); tap('Menu'); seek('Settings'); tap('Settings'); wait('Theme'); shot('settings')
-def t_theme(): tap('Theme'); tap('Dark'); time.sleep(4); shot('dark'); tap('Menu'); seek('Settings'); tap('Settings'); tap('Language'); tap('हिन्दी'); time.sleep(4); wait('विज्ञापन'); shot('hindi')
+def t_theme(): tap('Theme'); tap('Dark'); time.sleep(4); shot('dark'); tap('Menu'); seek('Settings'); tap('Settings'); tap('Language'); tap('हिन्दी'); time.sleep(4); wait('मेनू'); wait('बुकमार्क'); shot('hindi')
 def t_restart():
     sh('input keyevent 3'); time.sleep(3)  # leaving the app saves the tabs
     sh(f'am force-stop {PKG}'); sh(f'am start -n {PKG}/pro.naren.browser.MainActivity'); time.sleep(6); ok(re.search(r'text="([1-9]\d*)"', ui()), 'must start again')
