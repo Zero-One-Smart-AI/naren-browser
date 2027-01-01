@@ -17,6 +17,9 @@ Address bar and suggestions · 7 search engines + your own · tabs: pin, mute, d
 
 The AI, breach check and update tests used stand-in servers, so the real Gemini, Have I Been Pwned and naren.pro services were not contacted.
 
+## After 1.6.2, in the source code only
+- On a busy computer a link that waits for a blocked measuring script could stay stuck. Fixed; comes with the next installers.
+
 ## New in 1.6.2
 - **YouTube ads that still played in full:** reported on Windows; the exact cause on that computer is not known. Closed here: skipping silently stayed off for a day after one YouTube refusal, when a page opened before its tab was known, or when Shield or the YouTube setting was off. Now it stays on in the first two cases; in the third a bar says so, with "Turn on". It also copes if YouTube renames its advert mark. Checked on stand-in pages only.
 - The main menu shows the version at the bottom (computer).

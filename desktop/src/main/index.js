@@ -142,6 +142,8 @@ class Browser {
     else wr.onHeadersReceived(null);
   }
   signals(s, h) { if (s.gpc) { h['Sec-GPC'] = '1'; h.DNT = '1'; } if (s.dataSaver) h['Save-Data'] = 'on'; }
+  /** Runs a stand-in in the page that asked. While a page is just opening, its frame can still be the one before, so this asks again; twice does no harm. */
+  answer(d, tab, code) { let f; try { f = d.frame; } catch {} for (const ms of [0, 60, 250, 900]) setTimeout(() => { for (const x of new Set([f, tab?.wc?.mainFrame])) try { if (x && !x.isDestroyed?.()) x.executeJavaScript(code).catch(() => {}); } catch {} }, ms); }
   topUrl(d) { try { const t = d.frame?.top?.url; if (t) return t; } catch {} return this.tabsByWc.get(d.webContentsId)?.url || ''; }
   onRequest(p, d) {
     const u = d.url; if (!/^(https?|wss?):/.test(u)) return; const s = p.settings, tab = this.tabsByWc.get(d.webContentsId);
@@ -163,7 +165,7 @@ class Browser {
     if (p.shieldOn(top)) {
       if (s.threatProtection && /^http/.test(top)) { const h = getHostname(u) || ''; if (isLocal(h) && !isLocal(getHostname(top) || '')) return { cancel: true }; } // a website may not reach the router, printer or programs on this computer
       if (s.threatProtection && ['subFrame', 'script'].includes(d.resourceType) && this.shield.isThreat(u)) { p.count('threats'); this.tally(tab, 'threats'); return { cancel: true }; }
-      const m = !tube && this.shield.match(d, top, s); if (m) { p.count(m.kind); this.tally(tab, m.kind); const code = d.resourceType === 'script' && standIn(u); if (code) { let f; try { f = d.frame; } catch {} if (f) setImmediate(() => { try { f.executeJavaScript(code).catch(() => {}); } catch {} }); } return { cancel: true }; }
+      const m = !tube && this.shield.match(d, top, s); if (m) { p.count(m.kind); this.tally(tab, m.kind); const code = d.resourceType === 'script' && standIn(u); if (code) this.answer(d, tab, code); return { cancel: true }; }
     }
     if (s.dataSaver && ['image', 'media', 'font'].includes(d.resourceType)) return { cancel: true };
   }
