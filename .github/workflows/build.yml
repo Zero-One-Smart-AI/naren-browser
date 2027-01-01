@@ -68,6 +68,9 @@ jobs:
       - run: cd android && gradle assembleDebug
       - uses: reactivecircus/android-emulator-runner@v2
         with: { api-level: 34, arch: x86_64, profile: pixel_5, disable-animations: true, script: 'bash android/ci-device-test.sh' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android-screens, path: '/tmp/and-*.png', if-no-files-found: ignore }
   update-manifest:
     needs: desktop
     if: startsWith(github.ref, 'refs/tags/v')

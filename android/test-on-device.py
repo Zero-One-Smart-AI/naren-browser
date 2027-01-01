@@ -6,25 +6,29 @@ PKG = 'pro.naren.browser.debug'; H = sys.argv[1] if len(sys.argv) > 1 else '127.
 EDGE = {n: (108 + 216 * i, 2142) for i, n in enumerate(['Back', 'Forward', 'Home', 'Tabs', 'Menu'])}
 def sh(c, b=False): r = subprocess.run(['adb', 'shell', c], capture_output=True, timeout=180); return r.stdout if b else r.stdout.decode(errors='replace')
 def ui():
-    for _ in range(6):
+    global SEEN
+    for k in range(6):
         sh('uiautomator dump /sdcard/u.xml'); x = sh('cat /sdcard/u.xml')
         w = re.search(r"isn.t responding", x) and re.search(r'text="Wait"[^>]*bounds="\[(\d+),(\d+)\]', x)
         if w: sh(f'input tap {int(w.group(1)) + 20} {int(w.group(2)) + 20}'); time.sleep(3); continue  # slow emulator, not the app
-        if '<node' in x: return html.unescape(x)
+        if '<node' in x and f'package="{PKG}"' not in x and k < 4:  # a question of the system lies on top (default browser, notifications): say no, like a person would
+            n = re.search(r'text="(?:Cancel|Don.t allow|Not now|No thanks|Close app|OK)"[^>]*bounds="\[(\d+),(\d+)\]', html.unescape(x))
+            sh(f'input tap {int(n.group(1)) + 20} {int(n.group(2)) + 20}' if n else 'input keyevent 4'); time.sleep(2); continue
+        if '<node' in x: SEEN = html.unescape(x); return SEEN
         time.sleep(1)
     return ''
 def find(t, x=None):
     for m in re.finditer(r'<node [^>]*>', x or ui()):
         n = m.group(0)
         if re.search(r'(text|content-desc)="[^"]*' + t, n): a = list(map(int, re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', n).groups())); return ((a[0] + a[2]) // 2, (a[1] + a[3]) // 2) if any(a) else EDGE.get(t)
-def wait(t, s=120):
+def wait(t, s=60):
     e = time.time() + s
     while time.time() < e:
         p = find(t)
         if p: return p
         time.sleep(1)
     raise Exception('did not see: ' + t)
-def tap(t, s=120): x, y = wait(t, s); sh(f'input tap {x} {y}'); time.sleep(1.5)
+def tap(t, s=60): x, y = wait(t, s); sh(f'input tap {x} {y}'); time.sleep(1.5)
 def go(p): sh(f"am start -a android.intent.action.VIEW -d 'http://{H}{p}' -n {PKG}/pro.naren.browser.MainActivity"); time.sleep(3)
 def scroll(): sh('input swipe 540 1500 540 700 400'); time.sleep(1.5)
 def seek(t, n=7):
@@ -35,12 +39,12 @@ def seek(t, n=7):
     raise Exception('did not find: ' + t)
 def shot(n): open(f'{OUT}/and-{n}.png', 'wb').write(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True).stdout)
 def hits(): return [l for l in open(LOG).read().splitlines()]
-R = []
+R = []; SEEN = ''
 def test(name, f):
     if len(sys.argv) > 3 and not any(k in name.lower() for k in sys.argv[3].lower().split(',')): return
     t = time.time()
     try: f(); R.append({'name': name, 'pass': True}); print('  ✓', name, round(time.time() - t), 's', flush=True)
-    except Exception as e: R.append({'name': name, 'pass': False, 'error': str(e)}); print('  ✗', name, '—', e, flush=True); shot('fail')
+    except Exception as e: R.append({'name': name, 'pass': False, 'error': str(e)}); print('  ✗', name, '—', e, flush=True); print('     on the screen:', sorted(set(re.findall(r'package="([^"]+)"', SEEN))), [x for x in re.findall(r'(?:text|content-desc)="([^"]+)"', SEEN)][:40], flush=True); shot('fail-' + str(len(R)))
 def ok(c, m='check failed'):
     if not c: raise Exception(m)
 def t_home(): wait('NCERT'); wait('ads blocked'); shot('home')
