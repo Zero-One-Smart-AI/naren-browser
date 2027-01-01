@@ -14,6 +14,8 @@ def ui():
         if '<node' in x and f'package="{PKG}"' not in x and k < 4:  # a question of the system lies on top (default browser, notifications): say no, like a person would
             n = re.search(r'text="(?:Cancel|Don.t allow|Not now|No thanks|Close app|OK)"[^>]*bounds="\[(\d+),(\d+)\]', html.unescape(x))
             sh(f'input tap {int(n.group(1)) + 20} {int(n.group(2)) + 20}' if n else 'input keyevent 4'); time.sleep(2); continue
+        n = re.search(r'text="(?:NOT NOW|Not now)"[^>]*bounds="\[(\d+),(\d+)\]', x)
+        if n: sh(f'input tap {int(n.group(1)) + 20} {int(n.group(2)) + 20}'); time.sleep(2); continue  # NareN's own question: make it the default browser?
         if '<node' in x: SEEN = html.unescape(x); return SEEN
         time.sleep(1)
     return ''
