@@ -1,6 +1,6 @@
 {
   "name": "naren-web-browser",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "devDependencies": {
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource-variable/noto-sans-devanagari": "^6.0.0",

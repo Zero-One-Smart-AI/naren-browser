@@ -13,6 +13,11 @@ const calm = () => document.documentElement.classList.contains('still') || match
 function settle(box, was, v) {
   if (!was.size || calm()) return; for (const e of box.querySelectorAll('.tab')) { const o = was.get(e.dataset.id); if (!o) continue; const r = e.getBoundingClientRect(), d = v ? o.y - r.y : o.x - r.x; if (Math.abs(d) > 1 && Math.abs(d) < 1500) e.animate([{ transform: `translate${v ? 'Y' : 'X'}(${d}px)` }, { transform: 'none' }], { duration: 170, easing: 'cubic-bezier(.2,.8,.2,1)' }); if (o.on !== e.classList.contains('on') && !o.on) e.animate([{ opacity: .6 }, { opacity: 1 }], { duration: 140 }); }
 }
+/** The light on the chosen tab travels from the last one to the new one. */
+function slide(box, o) {
+  const e = box.querySelector('.tab.on'); if (!e || calm()) return; const r = e.getBoundingClientRect(); document.querySelector('.slide')?.remove(); const g = h('div.slide', { 'aria-hidden': 'true' }); Object.assign(g.style, { left: r.x + 'px', top: r.y + 'px', width: r.width + 'px', height: r.height + 'px' }); document.body.append(g);
+  g.animate([{ transform: `translate(${o.x - r.x}px,${o.y - r.y}px)`, opacity: 1 }, { transform: 'none', opacity: 1, offset: .75 }, { transform: 'none', opacity: 0 }], { duration: 230, easing: 'cubic-bezier(.2,.8,.2,1)' }).finished.finally(() => g.remove()).catch(() => {});
+}
 function tabEl(x) {
   const g = S.groups.find(g => g.id === x.group);
   const e = h('div.tab', { role: 'tab', tabIndex: x.id === S.active ? 0 : -1, 'aria-selected': x.id === S.active, title: (x.title || t('New tab')) + (x.asleep ? ' · ' + t('Sleeping') : ''), draggable: true, dataset: { id: x.id }, style: g ? {} : null,
@@ -26,7 +31,7 @@ function tabs() {
   const v = S.settings.tabLayout === 'vertical', box = v ? $('#vtabs') : $('#tabs'); $('#vtabs').hidden = !v || S.app; (v ? $('#tabs') : $('#vtabs')).replaceChildren(); const sc = box.scrollLeft, out = []; let last = null;
   for (const x of S.tabs) { const g = S.groups.find(g => g.id === x.group); if (g && g.id !== last) { const c = h('button.chip', { onclick: () => call('foldGroup', g.id), title: t('Fold or unfold group') }, g.name + (g.folded ? ` (${S.tabs.filter(y => y.group === g.id).length})` : '')); c.style.setProperty('--g', g.color); out.push(c); } last = g?.id; if (g?.folded && x.id !== S.active) continue; out.push(tabEl(x)); }
   const was = new Map([...box.querySelectorAll('.tab')].map(e => { const r = e.getBoundingClientRect(); return [e.dataset.id, { x: r.x, y: r.y, on: e.classList.contains('on') }]; }));
-  box.replaceChildren(...out); box.scrollLeft = sc; settle(box, was, v); known = new Set(S.tabs.map(x => x.id)); if (tabs.active !== S.active) { tabs.active = S.active; box.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
+  const from = tabs.active !== S.active && was.get(tabs.active); box.replaceChildren(...out); box.scrollLeft = sc; settle(box, was, v); if (from) slide(box, from); known = new Set(S.tabs.map(x => x.id)); if (tabs.active !== S.active) { tabs.active = S.active; box.querySelector('.on')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }
 }
 // ---- toolbar ----
 /** The downloads button: while something comes in, a ring that fills, how much is here and how long it still takes. A tick when it is done. */

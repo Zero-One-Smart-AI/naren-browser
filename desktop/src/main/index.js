@@ -13,7 +13,7 @@ const { JsonFile, writeAtomic } = require('./store');
 const { ENGINES, SETTINGS, GLOBAL, SYNCED } = require('./defaults');
 const { Shield, getDomain, getHostname } = require('./shield');
 const { Profile, localDay } = require('./profile');
-const { Win, Tab, displayUrl, INTERNAL } = require('./window');
+const { Win, paper, Tab, displayUrl, INTERNAL } = require('./window');
 const { hashPin, checkPin, uuid } = require('./crypto');
 const { Updater } = require('./updater');
 const { clean } = require('./links');
@@ -69,7 +69,13 @@ class Browser {
   remember(p) { if (p.kind === 'normal' && this.global.data.lastProfile !== p.id) { this.global.data.lastProfile = p.id; this.global.save(); } }
   /** A colour no open window of this profile has yet, so that windows can be told apart. The first window keeps the colour from Settings. */
   freshColour(p) { const used = new Set(this.windows.filter(w => w.profile === p && !w.win.isDestroyed()).map(w => w.colour || p.settings.accent)); if (!used.size || !p.settings.windowLooks || p.ephemeral) return null; const order = ['royal', 'emerald', 'orange', 'violet', 'cyan', 'rose', 'lime', 'indigo', 'amber', 'teal', 'magenta', 'red', 'graphite']; return order.find(a => !used.has(a)) || null; }
-  openWindow(p, urls = [], o = {}) { const w = new Win(this, p, { urls, ...o }); this.windows.push(w); this.focused = w; return w; }
+  openWindow(p, urls = [], o = {}) { const w = new Win(this, p, { urls, ...o }); this.windows.push(w); this.focused = w; if (!process.env.NAREN_TEST) setTimeout(() => this.noteSignOut(w).catch(() => {}), 2000); return w; }
+  /** Settings that sign people out are easy to forget. Says so once after each start, until the person has chosen. */
+  async noteSignOut(w) {
+    const p = w.profile, s = p.settings; if (p.ephemeral || w.appMode || w.win.isDestroyed() || p.noted || s.signOutOk || (s.staySignedIn && !s.forgetAll && !s.clearOnExit)) return; p.noted = true;
+    const v = await w.bar({ key: 'signout', icon: 'key', text: this.t('NareN is set to sign you out of websites when you close them.', p), buttons: [['ok', 'Leave it so'], ['keep', 'Keep me signed in']] });
+    if (v === 'ok') p.set('signOutOk', true); if (v === 'keep') { this.api.keepSignedIn(p); w.toast('You stay signed in from now on'); }
+  }
   async openPrivate(urls = []) {
     if (this.policy.disablePrivate) return; const lock = this.focused?.profile.settings.privateLock && process.platform === 'darwin' && systemPreferences.canPromptTouchID(); if (lock) try { await systemPreferences.promptTouchID('open a private window'); } catch { return; } const base = this.focused?.profile.ephemeral ? this.profile(this.global.data.lastProfile) : this.focused?.profile || this.profile('default'); if (base.settings.edu.active) return;
     let p = [...this.profiles.values()].find(x => x.kind === 'private'); if (!p) { p = new Profile(this, { id: 'private-' + uuid(), name: 'Private', color: '#8b3dff', kind: 'private', base }); this.profiles.set(p.id, p); }
@@ -255,7 +261,7 @@ class Browser {
     let mode = s.dns === 'off' ? 'off' : s.dns === 'automatic' ? 'automatic' : 'secure', server = s.dns === 'custom' ? s.dnsCustom : DOH[s.dns]; if (f.on && f.familyDns) { mode = 'secure'; server = 'https://family.cloudflare-dns.com/dns-query'; }
     try { app.configureHostResolver({ secureDnsMode: mode === 'secure' && !server ? 'automatic' : mode, ...(server ? { secureDnsServers: [server] } : {}) }); } catch (e) { console.error('dns', e.message); }
     for (const x of this.profiles.values()) this.network(x);
-    for (const w of this.windows) { if (process.platform !== 'darwin') w.win.setTitleBarOverlay({ color: '#00000000', symbolColor: nativeTheme.shouldUseDarkColors || w.profile.kind === 'private' ? '#c5d0f0' : '#33415c', height: 42 }); for (const t of w.tabs) if (/^naren:/.test(t.url)) t.wc?.send('settings', w.look(this.publicSettings(w.profile))); w.push(); }
+    for (const w of this.windows) { w.win.setBackgroundColor(paper(w.profile)); if (process.platform !== 'darwin') w.win.setTitleBarOverlay({ color: '#00000000', symbolColor: nativeTheme.shouldUseDarkColors || w.profile.kind === 'private' ? '#c5d0f0' : '#33415c', height: 42 }); for (const t of w.tabs) if (/^naren:/.test(t.url)) t.wc?.send('settings', w.look(this.publicSettings(w.profile))); w.push(); }
   }
   async applyExtensions(p) { if (!p.ephemeral && ext.has(p)) await ext.ensure(this, p).catch(e => console.error('extensions', e.message)); }
   // ---- housekeeping ----

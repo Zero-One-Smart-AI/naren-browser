@@ -21,13 +21,15 @@ module.exports = B => {
   // Values a page may set. Anything needing a PIN or side effects has its own method.
   const TYPES = { theme: ['auto', 'light', 'dark', 'oled'], language: ['en', 'hi'], accent: ACCENTS, tabLayout: ['horizontal', 'vertical'], startup: ['restore', 'newtab', 'home'], dns: ['automatic', 'off', 'cloudflare', 'google', 'quad9', 'adguard', 'custom'], autoDelete: ['never', 'day', 'week', 'month'], batterySaver: ['auto', 'on', 'off'], aiProvider: Object.keys(PROVIDERS), engine: [...Object.keys(ENGINES), 'custom'] };
   const logins = require('./logins');
+  /** These belong together: staying signed in cannot work while sites are forgotten. */
+  function keepSignedIn(p) { for (const [k, v] of [['forgetAll', false], ['clearOnExit', false], ['staySignedIn', true], ['signOutOk', false]]) p.set(k, v); logins.save(p).catch(() => {}); }
   function setSetting(p, k, v) {
     if (!Object.hasOwn(SETTINGS, k) || k === 'edu' || ['siteShieldOff', 'forgetSites', 'noScript'].includes(k)) throw new Error('Unknown setting');
     if (TYPES[k] ? !TYPES[k].includes(v) : typeof v !== typeof SETTINGS[k] || Array.isArray(v) !== Array.isArray(SETTINGS[k])) throw new Error('Invalid value');
     if (k === 'dnsCustom' && v && !/^https:\/\/\S+$/.test(v)) throw new Error('Use an https:// DNS address');
     if (k === 'customEngine' && v && !/^https?:\/\/\S*%s/.test(v)) throw new Error('The address must contain %s');
     if (k === 'nt') v = { ...p.settings.nt, ...v }; if (k === 'aiEnabled' && B.policy.disableAI) throw new Error('Turned off by your organisation');
-    p.set(k, v); B.applyGlobal(p); if (k === 'spellcheck') p.session.setSpellCheckerEnabled(v); if (k === 'staySignedIn') v ? logins.save(p) : logins.forget(p); return B.publicSettings(p);
+    p.set(k, v); B.applyGlobal(p); if (k === 'spellcheck') p.session.setSpellCheckerEnabled(v); if (k === 'staySignedIn') v ? keepSignedIn(p) : logins.forget(p); if (['staySignedIn', 'forgetAll', 'clearOnExit'].includes(k) && (k === 'staySignedIn') !== v) p.set('signOutOk', false); return B.publicSettings(p);
   }
   const eduPin = (p, pin) => { if (B.policy.education?.enforced) throw new Error('Managed by your school'); if (p.settings.edu.pin && !checkPin(pin, p.settings.edu.pin)) throw new Error('Wrong PIN'); };
   const famPin = pin => { const f = B.global.data.family; if (f.pin && !checkPin(pin, f.pin)) throw new Error('Wrong PIN'); return f; };
@@ -150,6 +152,6 @@ module.exports = B => {
   }
   // Pages that show outside content get only what they need.
   const COMMON = ['init', 'open', 'command', 'copy'], ONLY = { blocked: ['proceed', 'retry', 'goBack'], reader: ['article', 'goBack', 'set', 'noteSave'], pdf: ['pdf', 'pdfOpen', 'pdfText', 'pdfSave', 'noteSave'], qr: ['qrImage', 'savePng'] };
-  return { ui, sync, allowed: (host, m) => { if (!Object.hasOwn(page, m)) return null; if (ONLY[host] && !COMMON.includes(m) && !ONLY[host].includes(m)) return null; return page[m]; },
+  return { ui, sync, keepSignedIn, allowed: (host, m) => { if (!Object.hasOwn(page, m)) return null; if (ONLY[host] && !COMMON.includes(m) && !ONLY[host].includes(m)) return null; return page[m]; },
     async offerSave(tab, origin, { user, pass }) { const w = tab.win, p = w.profile; if (p.ephemeral || !p.settings.offerPasswords || !pass || !/^http/.test(origin)) return; const v = p.vault; v.auto(); if (v.f.data.mode && !v.key) return; const old = v.key && v.forOrigin(origin).find(x => x.user === user); if (old?.pass === pass || p.settings.neverSave?.includes(origin)) return; const r = await w.bar({ key: 'pw' + origin, icon: 'key', text: t(old ? 'Update the saved password for' : 'Save password for', p) + ' ' + (user || new URL(origin).hostname) + '?', buttons: [['never', 'Never for this site'], ['no', 'Not now'], ['yes', old ? 'Update' : 'Save']] }); if (r === 'never') { p.settingsFile.data.neverSave = [...(p.settings.neverSave || []), origin]; p.settingsFile.save(); } if (r !== 'yes') return; if (!v.f.data.mode) { if (osKeychain()) v.setup(); else { const m = await w.ask({ kind: 'password', title: t('Create a master password', p), detail: t('This computer has no secure keychain, so your passwords need a master password. At least 8 characters. It cannot be recovered.', p) }); if (!m) return; try { v.setup(m); } catch (e) { return w.toast(e.message); } } } v.put({ origin, user, pass }); w.toast('Password saved'); } };
 };

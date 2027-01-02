@@ -25,7 +25,7 @@ cd desktop
 npm ci
 npm start                 # build and run
 npm test                  # drives the real browser (Linux with a display, or xvfb-run)
-npm run dist:win          # on Windows: dist/NareN-Browser-Setup-1.6.2-x64.exe
+npm run dist:win          # on Windows: dist/NareN-Browser-Setup-1.6.3-x64.exe
 npm run dist:linux        # AppImage and .deb
 npm run dist:mac          # on a Mac: .dmg (Intel and Apple silicon)
 ```

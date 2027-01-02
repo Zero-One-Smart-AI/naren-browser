@@ -25,7 +25,7 @@ const SETTINGS = {
   // downloads
   downloadDir: '', askDownload: false,
   // passwords
-  staySignedIn: true, offerPasswords: true, autofillPasswords: true,
+  staySignedIn: true, signOutOk: false, offerPasswords: true, autofillPasswords: true,
   // ai
   aiEnabled: false, aiProvider: 'gemini', aiModel: '', aiBase: '', aiVoice: false,
   // new tab

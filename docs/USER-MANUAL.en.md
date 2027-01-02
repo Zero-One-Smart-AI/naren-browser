@@ -53,7 +53,7 @@ If Google says “Couldn’t sign you in”, press *Open in another browser* in 
 Ads that start are silenced, hidden and wound to their end. YouTube may still wait a few seconds before the video. A dark picture with "Skipping the ad…" shows meanwhile. Ads joined into the video itself and sponsors a creator speaks about stay. If YouTube shows error 282054944, NareN opens the page once more by itself. If skipping is off, a bar on YouTube says so: press "Turn on". To support a creator, turn Shield off for youtube.com.
 
 ### The main menu (≡)
-Cards on top open a tab, a window or a private window. Press a line with › for more; the arrow or Esc goes back. *Smart tools* summarises the page, compares tabs, closes duplicate tabs and rests the others. **Ask AI** in the address bar turns the words you typed there into a question. AI needs your own key (Settings → NareN AI).
+Cards on top open a tab, a window or a private window. Rest the mouse on a line with › for more; ← or Esc goes back. *Smart tools* summarises the page, compares tabs, closes duplicate tabs and rests the others. **Ask AI** in the address bar turns the words you typed there into a question. AI needs your own key (Settings → NareN AI).
 
 ### Links and sites
 - *Clean links* removes tags such as `utm_source` and `fbclid`, so a link you copy is short and does not tell who shared it.

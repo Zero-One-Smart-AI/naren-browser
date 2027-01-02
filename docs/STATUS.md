@@ -1,4 +1,4 @@
-# What is done, tested, untested and missing — version 1.6.2
+# What is done, tested, untested and missing — version 1.6.3
 
 **Tested** = driven automatically in the running browser. **Built** = in the product, not yet proven on a real device. **Outside** = needs something NareN does not have yet.
 
@@ -17,8 +17,13 @@ Address bar and suggestions · 7 search engines + your own · tabs: pin, mute, d
 
 The AI, breach check and update tests used stand-in servers, so the real Gemini, Have I Been Pwned and naren.pro services were not contacted.
 
-## After 1.6.2, in the source code only
-- On a busy computer a link that waits for a blocked measuring script could stay stuck. Fixed; comes with the next installers.
+## New in 1.6.3
+- **Signed out after every restart (reported on Windows):** the cause was two settings that did the opposite of what was wanted: "Forget every site when I close it" was on and "Stay signed in" was off. Turning on "Stay signed in" now turns the forgetting off, the texts say it plainly, and after a start a bar tells when a setting signs you out, with "Keep me signed in".
+- **Checked on real Windows (GitHub's machine), packaged browser:** sign-ins and a saved password outlive Exit, closing the window and a forced end (see `desktop/test/installed.js`; it runs after each change).
+- **Main menu:** rows with › open beside the menu as soon as the mouse rests on them; Zoom moved up to the third place.
+- **Changing tabs:** the page is in front at once, without moving; the light in the tab strip travels to the new tab. **Window size:** the page follows maximise and resize at once, and no dark flash in the light theme.
+- YouTube ads: YouTube itself can hold the video back for some seconds after an ad was skipped. Not changed.
+- On a busy computer a link that waits for a blocked measuring script could stay stuck. Fixed.
 - Android: a screen reader no longer calls the home page an insecure connection.
 - GitHub now builds every edition and runs the tests on Linux and on an Android emulator with real web pages after each change.
 

@@ -78,13 +78,15 @@ class Tab {
   toJSON() { return { id: this.id, url: displayUrl(this.url), real: this.url, title: this.title, favicon: this.favicon, pinned: this.pinned, group: this.group, muted: this.muted, audible: this.audible, loading: this.loading, asleep: this.asleep, mini: !!this.mini, blocked: this.blocked, kinds: this.kinds || {}, zoom: this.zoom, back: !!this.wc?.navigationHistory.canGoBack(), fwd: !!this.wc?.navigationHistory.canGoForward() }; }
 }
 
+/** Shown for a moment wherever the window grows faster than its content is drawn. */
+const paper = p => nativeTheme.shouldUseDarkColors || p.kind === 'private' ? '#0b1020' : '#eef1fb';
 class Win {
   constructor(browser, profile, { restore = null, urls = [], app: appMode = false, bounds = null } = {}) {
     this.browser = browser; this.profile = profile; this.tabs = []; this.groups = []; this.activeId = null; this.splitId = null; this.splitFocus = 'main'; this.rects = null; this.closed = []; this.appMode = appMode; this.asks = new Map(); this.infobars = []; this.colour = restore ? restore.colour || null : appMode ? null : browser.freshColour(profile);
     const g = browser.global.data, b = bounds || (!profile.ephemeral && !appMode && g.bounds) || {};
     const fit = b.x != null && screen.getAllDisplays().some(d => b.x >= d.workArea.x - 50 && b.y >= d.workArea.y - 50 && b.x < d.workArea.x + d.workArea.width - 100 && b.y < d.workArea.y + d.workArea.height - 100);
     this.win = new BrowserWindow({ width: b.width || 1320, height: b.height || 860, ...(fit ? { x: b.x, y: b.y } : {}), minWidth: 420, minHeight: 380, show: false, title: 'NareN Web Browser', icon: browser.asset('icons/icon.png'),
-      backgroundColor: '#0b1020', titleBarStyle: 'hidden', ...(process.platform === 'darwin' ? { trafficLightPosition: { x: 14, y: 14 } } : { titleBarOverlay: { color: '#00000000', symbolColor: '#8fa0c8', height: 42 } }),
+      backgroundColor: paper(profile), titleBarStyle: 'hidden', ...(process.platform === 'darwin' ? { trafficLightPosition: { x: 14, y: 14 } } : { titleBarOverlay: { color: '#00000000', symbolColor: '#8fa0c8', height: 42 } }),
       webPreferences: { session: browser.uiSession, preload: browser.preload('ui.js'), sandbox: true, contextIsolation: true, nodeIntegration: false, spellcheck: false, backgroundThrottling: false } });
     if (b.maximized) this.win.maximize();
     this.win.loadURL('naren://chrome/' + (appMode ? '?app=1' : ''));
@@ -95,10 +97,11 @@ class Win {
     this.overlay = new WebContentsView({ webPreferences: { session: browser.uiSession, preload: browser.preload('ui.js'), sandbox: true, contextIsolation: true } });
     this.overlay.setBackgroundColor('#00000000'); this.overlay.webContents.loadURL('naren://chrome/overlay.html'); this.overlay.setVisible(false);
     this.win.contentView.addChildView(this.overlay);
-    for (const ev of ['resize', 'maximize', 'unmaximize', 'enter-full-screen', 'leave-full-screen']) this.win.on(ev, () => { this.layout(); this.push(); this.saveBounds(); });
+    this.win.on('resize', () => { this.layout(); this.boundsSoon(); }); // the page follows the window at once; everything else waits until it stands still
+    for (const ev of ['maximize', 'unmaximize', 'enter-full-screen', 'leave-full-screen']) this.win.on(ev, () => { this.layout(); this.push(); this.boundsSoon(); });
     this.win.on('leave-full-screen', () => this.settle());
-    this.win.on('move', () => this.saveBounds());
-    this.win.on('minimize', () => { if (this.profile.settings.miniPlayer) this.miniPlayer(); }); this.win.on('restore', () => mini.close(this));
+    this.win.on('move', () => this.boundsSoon());
+    this.win.on('minimize', () => { if (this.profile.settings.miniPlayer) this.miniPlayer(); }); this.win.on('restore', () => { mini.close(this); this.layout(); this.win.webContents.invalidate(); });
     this.win.on('focus', () => { browser.focused = this; browser.remember(this.profile); });
     this.win.on('close', () => { mini.close(this); this.saveBounds(); if (!this.profile.ephemeral) { this.saveSession(true); } this.closing = true; });
     this.win.on('closed', () => { for (const t of this.tabs) t.wc?.close(); browser.windowClosed(this); });
@@ -130,6 +133,7 @@ class Win {
       profile: { id: p.id, name: p.name, color: p.color, kind: p.kind }, settings: this.look(this.browser.uiSettings(p)), bar: p.barRev, bookmarked: this.focusedTab && p.isBookmarked(displayUrl(this.focusedTab.url)), infobars: this.infobars.filter(b => !b.tab || b.tab === this.focusedTab?.id),
       downloads: this.browser.downloads.filter(d => d.profile === p.id).slice(-30).map(d => d.view()), shield: this.focusedTab && !INTERNAL.test(this.focusedTab.url) ? p.shieldOn(this.focusedTab.url) : null, timer: this.browser.timer.view(), hasClosed: this.closed.length > 0, exts: ext.buttons(this), policy: this.browser.policyView(), vault: p.vault.f.data.mode && !p.ephemeral };
   }
+  boundsSoon() { clearTimeout(this.bTimer); this.bTimer = setTimeout(() => this.saveBounds(), 250); }
   saveBounds() { if (this.profile.ephemeral || this.appMode || this.win.isDestroyed() || this.win.isFullScreen() || this.win.isMinimized()) return; const g = this.browser.global; g.data.bounds = { ...this.win.getNormalBounds(), maximized: this.win.isMaximized() }; g.save(); }
   saveSession(now) {
     if (this.profile.ephemeral || this.appMode || this.closing) return;
@@ -153,7 +157,7 @@ class Win {
     for (const t of this.tabs) {
       if (!t.view || t.mini) continue; const main = t.id === this.activeId, sp = t.id === this.splitId; let r = this.room(main ? this.rects?.main : sp ? this.rects?.split : null, w, h);
       if (this.htmlFull) r = t.id === this.htmlFull ? full : null; else if (this.presenting) r = main ? full : null;
-      const g = this.gliding, below = g && t === g.from && !main && !sp; if (main && r) this.placed = r; if (below) continue; if (g && t === g.to && r) r = { ...r, y: r.y + g.dy };
+      const g = this.gliding, below = g && t === g.from && !main && !sp; if (main && r) this.placed = r; if (below) continue;
       const vis = !!r && (main || sp), v = t.view; if (v.seen !== vis) v.setVisible(v.seen = vis);
       if (vis) { const b = { x: Math.round(r.x), y: Math.round(r.y), width: Math.max(1, Math.round(r.width)), height: Math.max(1, Math.round(r.height)) }, o = v.getBounds(), rad = this.htmlFull || this.presenting ? 0 : 10; if (b.x !== o.x || b.y !== o.y || b.width !== o.width || b.height !== o.height) v.setBounds(b); if (v.rad !== rad) v.setBorderRadius(v.rad = rad); }
     }
@@ -178,12 +182,12 @@ class Win {
     const before = this.active; if (before) before.active = Date.now();
     if (this.activeId !== id) this.ui('find-close'); this.activeId = id; this.splitFocus = 'main'; t.active = Date.now(); t.wake(); this.layout(); this.glide(before, t); t.wc?.focus(); ext.select(t); this.push(); this.saveSession();
   }
-  /** Changing tabs: the new page rises a little over the old one, which stays in sight below it, so nothing flashes. */
+  /** Changing tabs: the new page is in front at once. The old one stays under it until the new one has drawn itself, so nothing flashes. */
   glide(from, to) {
     clearTimeout(this.gliding?.timer); const old = this.gliding; this.gliding = null; if (old) this.layout();
-    const s = this.profile.settings, base = this.placed; if (!from || from === to || !from.view || !to.view || from.mini || to.mini || !base || this.htmlFull || this.presenting || s.reduceMotion || s.lowMemory || !this.win.isVisible() || nativeTheme.prefersReducedMotion) return;
-    const g = this.gliding = { from, to, at: Date.now(), dy: 22 }; from.view.setVisible(from.view.seen = true); this.win.contentView.addChildView(to.view); this.raiseOverlay();
-    const step = () => { if (this.gliding !== g || this.win.isDestroyed()) return; const k = Math.min(1, (Date.now() - g.at) / 150); g.dy = Math.round(22 * (1 - k) ** 3); if (k === 1) this.gliding = null; else g.timer = setTimeout(step, 8); this.layout(); }; step();
+    if (!from || from === to || !from.view || !to.view || from.mini || to.mini || !this.placed || this.htmlFull || this.presenting || this.profile.settings.lowMemory || !this.win.isVisible()) return;
+    const g = this.gliding = { from, to, at: Date.now() }; from.view.setVisible(from.view.seen = true); this.win.contentView.addChildView(to.view); this.raiseOverlay();
+    const end = () => { if (this.gliding !== g || this.win.isDestroyed()) return; if (to.loading && Date.now() - g.at < 700) { g.timer = setTimeout(end, 60); return; } this.gliding = null; this.layout(); }; g.timer = setTimeout(end, 110);
   }
   /** Replaces the tab groups. list: [[name, tabs]…] */
   setGroups(list) {
@@ -310,4 +314,4 @@ class Win {
   restOthers() { const l = this.tabs.filter(t => t.view && t.id !== this.activeId && t.id !== this.splitId && !t.mini && !t.loading && /^https?:/.test(t.url) && !t.wc?.isCurrentlyAudible() && !t.wc?.isDevToolsOpened()); l.forEach(t => t.sleep()); this.push(); this.toast(`${this.t('Tabs now resting:')} ${l.length}. ${this.t('They load again when you open them.')}`); return l.length; }
 }
 const KEYS = { 'C+t': 'newTab', 'C+n': 'newWindow', 'CS+n': 'newPrivate', 'C+w': 'closeTab', 'C+F4': 'closeTab', 'CS+t': 'reopen', 'C+l': 'omnibox', '+F6': 'omnibox', 'A+d': 'omnibox', 'C+r': 'reload', '+F5': 'reload', 'CS+r': 'hardReload', 'C+F5': 'hardReload', 'A+ArrowLeft': 'back', 'A+ArrowRight': 'forward', 'A+Home': 'home', 'C+f': 'find', 'C+p': 'print', 'C+s': 'savePage', 'C+o': 'openFile', 'C+d': 'bookmark', 'C+h': ['internal', 'history/'], 'C+j': ['internal', 'downloads/'], 'CS+o': ['internal', 'bookmarks/'], 'C+,': ['internal', 'settings/'], 'CS+b': 'toggleBookmarksBar', 'C+u': 'source', '+F12': 'devtools', 'CS+i': 'devtools', '+F11': 'fullscreen', 'S+F11': 'present', '+F9': 'reader', 'CS+s': 'shotFull', 'CS+a': 'palette', 'CS+e': 'split', 'C+Tab': ['cycle', 1], 'CS+Tab': ['cycle', -1], 'C+PageDown': ['cycle', 1], 'C+PageUp': ['cycle', -1], 'C+=': 'zoomIn', 'CS++': 'zoomIn', 'C++': 'zoomIn', 'C+-': 'zoomOut', 'C+0': 'zoomReset', 'CS+Delete': ['internal', 'settings/#privacy'], 'CS+y': 'ai', 'CS+l': 'fill', ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => ['C+' + n, ['nth', n]])) };
-module.exports = { Win, Tab, displayUrl, INTERNAL, KEYS };
+module.exports = { paper, Win, Tab, displayUrl, INTERNAL, KEYS };
